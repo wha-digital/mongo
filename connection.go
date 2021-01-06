@@ -39,3 +39,11 @@ func (c *Client) GetDB() *mgo.Database {
 func (c *Client) GetSession() *mgo.Session {
 	return c.session
 }
+
+func (c *Client) SetDB(db *mgo.Database) {
+	c.db = db
+} 
+
+func (c *Client) SetSession(session *mgo.Session) {
+	c.session = session
+}
