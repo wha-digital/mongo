@@ -8,6 +8,8 @@ import (
 	helperModel "git.innovasive.co.th/backend/models"
 	frsUUID "github.com/gofrs/uuid"
 	googleUUID "github.com/google/uuid"
+	"github.com/guregu/null/zero"
+	"github.com/spf13/cast"
 	"go.mongodb.org/mongo-driver/bson/bsoncodec"
 	"go.mongodb.org/mongo-driver/bson/bsonrw"
 	"go.mongodb.org/mongo-driver/bson/bsontype"
@@ -144,6 +146,108 @@ func FrsUUIDDecodeValue(dc bsoncodec.DecodeContext, vr bsonrw.ValueReader, val r
 		return nil
 	default:
 		return fmt.Errorf("cannot decode %v into a UUID", vrType)
+	}
+
+	return nil
+}
+
+func ZeroStringDecodeValue(dc bsoncodec.DecodeContext, vr bsonrw.ValueReader, val reflect.Value) error {
+	if !val.CanSet() || val.Type() != reflect.TypeOf(zero.String{}) {
+		return bsoncodec.ValueDecoderError{Name: "zeroStringDecodeValue", Types: []reflect.Type{reflect.TypeOf(zero.String{})}, Received: val}
+	}
+
+	switch vrType := vr.Type(); vrType {
+	case bsontype.String:
+		str, err := vr.ReadString()
+		if err != nil {
+			return err
+		}
+
+		val.Set(reflect.ValueOf(zero.StringFrom(str)))
+	case bsontype.Null:
+		return nil
+	case bsontype.Undefined:
+		return nil
+	default:
+		return fmt.Errorf("cannot decode %v into a zeroString", vrType)
+	}
+
+	return nil
+}
+
+func ZeroIntDecodeValue(dc bsoncodec.DecodeContext, vr bsonrw.ValueReader, val reflect.Value) error {
+	ptr := zero.Int{}
+	if !val.CanSet() || val.Type() != reflect.TypeOf(ptr) {
+		return bsoncodec.ValueDecoderError{Name: "zeroIntDecodeValue", Types: []reflect.Type{reflect.TypeOf(ptr)}, Received: val}
+	}
+
+	switch vrType := vr.Type(); vrType {
+	case bsontype.Int32:
+		data, err := vr.ReadInt32()
+		if err != nil {
+			return err
+		}
+		val.Set(reflect.ValueOf(zero.IntFrom(cast.ToInt64(data))))
+	case bsontype.Int64:
+		data, err := vr.ReadInt64()
+		if err != nil {
+			return err
+		}
+		val.Set(reflect.ValueOf(zero.IntFrom(data)))
+	case bsontype.Null:
+		return nil
+	case bsontype.Undefined:
+		return nil
+	default:
+		return fmt.Errorf("cannot decode %v into a zeroInt", vrType)
+	}
+
+	return nil
+}
+
+func ZeroFloatDecodeValue(dc bsoncodec.DecodeContext, vr bsonrw.ValueReader, val reflect.Value) error {
+	ptr := zero.Float{}
+	if !val.CanSet() || val.Type() != reflect.TypeOf(ptr) {
+		return bsoncodec.ValueDecoderError{Name: "zeroFloatDecodeValue", Types: []reflect.Type{reflect.TypeOf(ptr)}, Received: val}
+	}
+
+	switch vrType := vr.Type(); vrType {
+	case bsontype.Double:
+		data, err := vr.ReadDouble()
+		if err != nil {
+			return err
+		}
+		val.Set(reflect.ValueOf(zero.FloatFrom(data)))
+	case bsontype.Null:
+		return nil
+	case bsontype.Undefined:
+		return nil
+	default:
+		return fmt.Errorf("cannot decode %v into a zeroFloat", vrType)
+	}
+
+	return nil
+}
+
+func ZeroBoolDecodeValue(dc bsoncodec.DecodeContext, vr bsonrw.ValueReader, val reflect.Value) error {
+	ptr := zero.Bool{}
+	if !val.CanSet() || val.Type() != reflect.TypeOf(ptr) {
+		return bsoncodec.ValueDecoderError{Name: "zeroBoolDecodeValue", Types: []reflect.Type{reflect.TypeOf(ptr)}, Received: val}
+	}
+
+	switch vrType := vr.Type(); vrType {
+	case bsontype.Boolean:
+		data, err := vr.ReadBoolean()
+		if err != nil {
+			return err
+		}
+		val.Set(reflect.ValueOf(zero.BoolFrom(data)))
+	case bsontype.Null:
+		return nil
+	case bsontype.Undefined:
+		return nil
+	default:
+		return fmt.Errorf("cannot decode %v into a zeroBool", vrType)
 	}
 
 	return nil
