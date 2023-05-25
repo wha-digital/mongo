@@ -65,7 +65,7 @@ func ZeroIntEncodeValue(ec bsoncodec.EncodeContext, vw bsonrw.ValueWriter, val r
 
 	_, err := cast.ToInt32E(b.(zero.Int).ValueOrZero())
 	if err == nil {
-		return vw.WriteInt32(b.(zero.Int).ValueOrZero())
+		return vw.WriteInt32(cast.ToInt32(b.(zero.Int).ValueOrZero()))
 	}
 
 	return vw.WriteInt64(b.(zero.Int).ValueOrZero())
