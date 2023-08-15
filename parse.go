@@ -50,6 +50,9 @@ func fillMap(src primitive.M, dest *map[string]interface{}) {
 				var nestedSlice = make([]interface{}, len(nestVals))
 
 				for index, _ := range nestVals {
+					if nestVals[index] == nil {
+						continue
+					}
 					nestValType := reflect.ValueOf(nestVals[index])
 					switch nestValType.Type() {
 					case reflect.TypeOf(primitive.M{}):
