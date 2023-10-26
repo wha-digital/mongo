@@ -4,8 +4,8 @@ import (
 	"reflect"
 	"time"
 
-	helperModel "git.innovasive.co.th/backend/models"
 	"github.com/gofrs/uuid"
+	helperModel "gitlab.whabitofficial.com/backend/models"
 	"go.mongodb.org/mongo-driver/bson/primitive"
 )
 

@@ -3,19 +3,19 @@ package mongo
 import (
 	"reflect"
 
-	helperModel "git.innovasive.co.th/backend/models"
-	"git.innovasive.co.th/backend/mongo/driver"
 	frsUUID "github.com/gofrs/uuid"
 	googleUUID "github.com/google/uuid"
 	"github.com/guregu/null/zero"
+	helperModel "gitlab.whabitofficial.com/backend/models"
+	"gitlab.whabitofficial.com/backend/mongo/driver"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/bsoncodec"
 )
 
 /*
-	สำหรับ package mongodb-driver
-	วิธีใช้ คือ
-	mongo.Connect(ctx, options.Client().ApplyURI(uri).SetRetryReads(true).SetRetryWrites(true).SetRegistry(builder.Build()))
+สำหรับ package mongodb-driver
+วิธีใช้ คือ
+mongo.Connect(ctx, options.Client().ApplyURI(uri).SetRetryReads(true).SetRetryWrites(true).SetRegistry(builder.Build()))
 */
 func Registry() *bsoncodec.RegistryBuilder {
 	var primitiveCodecs bson.PrimitiveCodecs

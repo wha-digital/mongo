@@ -5,11 +5,11 @@ import (
 	"reflect"
 	"time"
 
-	helperModel "git.innovasive.co.th/backend/models"
 	frsUUID "github.com/gofrs/uuid"
 	googleUUID "github.com/google/uuid"
 	"github.com/guregu/null/zero"
 	"github.com/spf13/cast"
+	helperModel "gitlab.whabitofficial.com/backend/models"
 	"go.mongodb.org/mongo-driver/bson/bsoncodec"
 	"go.mongodb.org/mongo-driver/bson/bsonrw"
 	"go.mongodb.org/mongo-driver/bson/bsontype"
